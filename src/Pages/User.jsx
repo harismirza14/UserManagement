@@ -29,7 +29,7 @@ const User = () => {
       const { data, error } = await supabase
         .from('DemoApp')
         .select('*')
-        .order('created_at', { ascending: false })  // created_at with underscore
+        .order('created_at', { ascending: false })  
 
       if (error) throw error
       setUsers(data || [])
@@ -43,11 +43,11 @@ const User = () => {
   const handleCreate = async (e) => {
     e.preventDefault()
     try {
-      // Match your table column names exactly
+      
       const newUser = {
-        Name: formData.Name,    // Capital N
-        City: formData.City,    // Capital C
-        gender: formData.gender // Lowercase g
+        Name: formData.Name,    
+        City: formData.City,    
+        gender: formData.gender 
       }
       
       const { data, error } = await supabase
